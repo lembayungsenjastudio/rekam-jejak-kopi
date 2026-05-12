@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> rekam jejak kopi - Kelas</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #e0e0e0;
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 15, 35, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, #d4a574, #c19b6e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: #e0e0e0;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #d4a574;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: linear-gradient(45deg, #d4a574, #c19b6e);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(212, 165, 116, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(193, 155, 110, 0.1) 0%, transparent 50%),
+                linear-gradient(135deg, #0f0f23 0%, #1a1a2e 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" 
+
+patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="%23ffffff" opacity="0.03"/><circle cx="75" cy="75" r="0.5" fill="%23d4a574" opacity="0.05"/><circle cx="50" cy="10" r="0.8" 
+
+fill="%23ffffff" opacity="0.02"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(45deg, #d4a574, #c19b6e, #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(45deg, #d4a574, #c19b6e);
+            color: #1a1a2e;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(212, 165, 116, 0.3);
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(212, 165, 116, 0.4);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Sections */
+        section {
+            padding: 100px 0;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-left: 2rem;
+            padding-right: 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 4rem;
+            background: linear-gradient(45deg, #d4a574, #c19b6e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Profil Section */
+        .profil-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .profil-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: #d4a574;
+        }
+
+        .profil-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .feature i {
+            background: linear-gradient(45deg, #d4a574, #c19b6e);
+            color: #1a1a2e;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        /* Katalog Produk */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid rgba(212, 165, 116, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #d4a574, #c19b6e, #d4a574);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .product-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .product-card h3 {
+            color: #d4a574;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .product-price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #c19b6e;
+            margin: 1rem 0;
+        }
+
+        /* Tabel Spesifikasi */
+        .table-container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(212, 165, 116, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 1.5rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(212, 165, 116, 0.1);
+        }
+
+        th {
+            background: rgba(212, 165, 116, 0.1);
+            font-weight: 600;
+            color: #d4a574;
+            font-size: 1.1rem;
+        }
+
+        tr:hover {
+            background: rgba(212, 165, 116, 0.05);
+        }
+
+        /* Informasi Section */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .info-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 1px solid rgba(212, 165, 116, 0.2);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .info-icon {
+            font-size: 3rem;
+            color: #d4a574;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(15, 15, 35, 0.95);
+            padding: 3rem 2rem 1.5rem;
+            text-align: center;
+            border-top: 1px solid rgba(212, 165, 116, 0.2);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .social-links a {
+            width: 50px;
+            height: 50px;
+            background: rgba(212, 165, 116, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #d4a574;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: linear-gradient(45deg, #d4a574, #c19b6e);
+            transform: translateY(-3px);
+            color: #1a1a2e;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .profil-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            section {
+                padding: 60px 1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        /* Scroll behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">☕ PremiumExport</div>
+            <ul class="nav-links">
+                <li><a href="#profil">Profil</a></li>
+                <li><a href="#katalog">Katalog</a></li>
+                <li><a href="#spesifikasi">Spesifikasi</a></li>
+                <li><a href="#info">Informasi</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Kopi Premium Kelas Dunia</h1>
+            <p>Ekspor biji kopi terbaik dari perkebunan terpilih Indonesia. Kualitas premium, rasa autentik, siap memenuhi standar internasional.</p>
+            <a href="#katalog" class="cta-button">Lihat Katalog</a>
+        </div>
+    </section>
+
+    <!-- Profil Section -->
+    <section id="profil">
+        <h2 class="section-title">Tentang Kami</h2>
+        <div class="profil-grid">
+            <div class="profil-text">
+                <h3>Produsen Biji Kopi Premium #1</h3>
+                <p>Dengan pengalaman lebih dari 25 tahun di industri kopi, kami adalah mitra terpercaya untuk ekspor kopi berkualitas tinggi ke seluruh dunia. Setiap butir kopi diproses dengan 
+
+cinta dan standar internasional.</p>
+                <div class="profil-features">
+                    <div class="feature">
+                        <i class="fas fa-award"></i>
+                        <span>100% Organik</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-shipping-fast"></i>
+                        <span>Ekspor Global</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-seedling"></i>
+                        <span>Single Origin</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-certificate"></i>
+                        <span>Sertifikasi SCAA</span>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align: center;">
+                <div style="width: 100%; height: 400px; background: linear-gradient(45deg, rgba(212, 165, 116, 0.1), rgba(193, 155, 110, 0.1)); border-radius: 20px; display: flex; align-items: 
+
+center; justify-content: center; border: 2px dashed #d4a574;">
+                    <i class="fas fa-coffee" style="font-size: 8rem; color: #d4a574; opacity: 0.7;"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Katalog Produk -->
+    <section id="katalog" style="background: rgba(26, 26, 46, 0.5);">
+        <h2 class="section-title">Katalog Produk</h2>
+        <div class="products-grid">
+            <div class="product-card">
+                <h3>Arabica Mandheling</h3>
+                <div class="product-price">$18.50 / kg</div>
+                <p>Biji kopi Arabica premium dari dataran tinggi Sumatra. Body penuh, aftertaste cokelat, acidity sedang.</p>
+                <ul style="margin-top: 1rem; padding-left: 1.5rem;">
+                    <li>Score: 85+</li>
+                    <li>Roast: Medium-Dark</li>
+                    <li>Size: 16/18</li>
+                </ul>
+            </div>
+            <div class="product-card">
+                <h3>Robusta Lampung</h3>
+                <div class="product-price">$12.80 / kg</div>
+                <p>Robusta pilihan dari Lampung dengan rasa earthy dan bitterness yang khas. Ideal untuk espresso blend.</p>
+                <ul style="margin-top: 1rem; padding-left: 1.5rem;">
+                    <li>Moisture: 11%</li>
+                    <li>Defect: 0-5</li>
+                    <li>Green Bean</li>
+                </ul>
+            </div>
+            <div class="product-card">
+                <h3>Luwak Premium</h3>
+                <div class="product-price">$250.00 / kg</div>
+                <p>Kopi Luwak asli dari civet liar. Proses fermentasi alami menghasilkan rasa yang halus dan kompleks.</p>
+                <ul style="margin-top: 1rem; padding-left: 1.5rem;">
+                    <li>Ultra Premium</li>
+                    <li>Limited Edition</li>
+                    <li>Score: 92+</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tabel Spesifikasi -->
+    <section id="spesifikasi">
+        <h2 class="section-title">Spesifikasi Kualitas Biji Kopi</h2>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Parameter</th>
+                        <th>Arabica Mandheling</th>
+                        <th>Robusta Lampung</th>
+                        <th>Luwak Premium</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Moisture Content</strong></td>
+                        <td>10-12%</td>
+                        <td>11-13%</td>
+                        <td>9-11%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Defect Count</strong></td>
+                        <td>0-8</td>
+                        <td>0-11</td>
+                        <td>0</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Bean Size</strong></td>
+                        <td>16/18</td>
+                        <td>14/16</td>
+                        <td>17/18</td>
+                    </tr>
+                    <tr>
+                        <td><strong>SCA Score</strong></td>
+                        <td>85+</td>
+                        <td>82+</td>
+                        <td>92+</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Water Activity</strong></td>
+                        <td>0.30-0.40</td>
+                        <td>0.35-0.45</td>
+                        <td>0.25-0.35</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Certifications</strong></td>
+                        <td>Organic, Fair Trade</td>
+                        <td>Rainforest Alliance</td>
+                        <td>Organic, Specialty</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Informasi Section -->
+    <section id="info" style="background: rgba(26, 26, 46, 0.5);">
+        <h2 class="section-title">Informasi Kontak & Pengiriman</h2>
+        <div class="info-grid">
+            <div class="info-card">
+                <div class="info-icon">
+                    <i class="fas fa-phone"></i>
+                </div>
+                <h3>Hubungi Kami</h3>
+                <p>+62 812-3456-7890<br>export@premiumcoffee.co.id</p>
+            </div>
+            <div class="info-card">
+                <div class="info-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <h3>Alamat</h3>
+                <p>Jl. Kopi Raya No. 123<br>Bandung, Jawa Barat 40123<br>Indonesia</p>
+            </div>
+            <div class="info-card">
+                <div class="info-icon">
+                    <i class="fas fa-truck"></i>
+                </div>
+                <h3>Pengiriman</h3>
+                <p>Worldwide Shipping<br>FOB/CIF/CFR<br>Min Order: 18 MT</p>
+            </div>
+            <div class="info-card">
+                <div class="info-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <h3>Jam Operasional</h3>
+                <p>Senin - Jumat: 08:00 - 17:00 WIB<br>Sabtu: 09:00 - 14:00 WIB</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="logo" style="margin-bottom: 1rem; font-size: 1.5rem;">☕ PremiumExport</div>
+            <p style="margin-bottom: 2rem; opacity: 0.8;">© 2024 Premium Coffee Export. Semua hak dilindungi.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-facebook"></i></a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
